@@ -1,1 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUMZA TIMEPIECES — Luxury Men's Watches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #141418;
+      --surface-2: #1b1b21;
+      --border: #2a2a33;
+      --text: #f3f1ec;
+      --muted: #9e9ca4;
+      --gold: #c9a86a;
+      --gold-hover: #dfc184;
+      --danger: #d95f5f;
+      --success: #58b382;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    /* Announcement Bar */
+    .announcement {
+      background: var(--gold);
+      color: #0d0d0f;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 13, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 9px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .cart-btn:hover { background: var(--gold); color: #0d0d0f; }
+    .cart-count {
+      background: var(--gold);
+      color: #0d0d0f;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .cart-btn:hover .cart-count { background: #0d0d0f; color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      background:
+        linear-gradient(180deg, rgba(13,13,15,0.55) 0%, rgba(13,13,15,0.88) 100%),
+        radial-gradient(circle at 50% 35%, rgba(201,168,106,0.16) 0%, rgba(13,13,15,0) 60%),
+        url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-content { max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      color: #d6d3cb;
+      font-size: 16px;
+      font-weight: 300;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-gold { background: var(--gold); color: #0d0d0f; border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+
+    /* Main Catalog */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .section-header p { color: var(--muted); font-size: 14px; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,106,0.08);
+    }
+    .search-sort { display: flex; gap: 10px; flex-wrap: wrap; }
+    .control-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .control-input:focus { border-color: var(--gold); }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4/4.5;
+      overflow: hidden;
+      background: #0a0a0c;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(13,13,15,0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .card-cat {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: 0.05em;
+    }
+    .card-spec { font-size: 12px; color: var(--muted); }
+    .card-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .card-actions .btn { padding: 10px 14px; font-size: 11px; }
+
+    /* About / Story */
+    .story {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .story-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+    .story h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .story p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+
+    /* Footer */
+    footer {
+      background: #09090b;
+      border-top: 1px solid var(--border);
+      padding: 56px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .footer-col p, .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Overlay & Drawers/Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header, .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-header h3, .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 0.12em;
+    }
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .close-btn:hover { color: var(--gold); }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item img { width: 72px; height: 84px; object-fit: cover; border: 1px solid var(--border); }
+    .cart-item-title { font-family: var(--font-display); font-size: 14px; }
+    .cart-item-price { font-size: 13px; color: var(--gold); margin: 4px 0 8px; }
+    .qty-row { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 26px; height: 26px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .qty-btn:hover { border-color: var(--gold); }
+    .remove-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .summary-row.total {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.97);
+      width: calc(100% - 32px);
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .modal-body { padding: 24px; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .quick-grid img { width: 100%; aspect-ratio: 4/4.5; object-fit: cover; border: 1px solid var(--border); }
+    .spec-list { list-style: none; margin: 14px 0; font-size: 13px; color: var(--muted); }
+    .spec-list li { padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+    .spec-list li strong { color: var(--text); font-weight: 500; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+
+    /* Email Confirmation Preview */
+    .email-preview {
+      background: #0d0d0f;
+      border: 1px solid var(--gold);
+      padding: 20px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .email-meta {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .email-meta strong { color: var(--gold); }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--gold);
+      color: #0d0d0f;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement" id="announcementBar">
+    Complimentary Nationwide Delivery on Orders Over R2,500 · Cape Town PUDO & Courier Available
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" id="navBrand">TUMZA<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#story">Craftsmanship</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn">
+          Bag <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="heroEyebrow">Cape Town · Est. 2026</div>
+      <h1 id="heroTitle">PRECISION BUILT FOR PRESENCE.</h1>
+      <p id="heroSubtitle">Architectural men's timepieces engineered for boardrooms, late nights, and every hour in between. Delivered nationwide across South Africa.</p>
+      <div class="hero-btns">
+        <a href="#collection" class="btn btn-gold">Shop Collection</a>
+        <a href="#story" class="btn btn-outline">Our Craft</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <strong>2-Year Warranty</strong>
+        <span>Movement & craftsmanship covered</span>
+      </div>
+      <div class="trust-item">
+        <strong>SA Delivery</strong>
+        <span>PUDO Locker & Door-to-Door Courier</span>
+      </div>
+      <div class="trust-item">
+        <strong>Direct Checkout</strong>
+        <span>WhatsApp EFT & Instant Confirmation</span>
+      </div>
+      <div class="trust-item">
+        <strong>Luxury Packaging</strong>
+        <span>Matte presentation box included</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="section" id="collection">
+    <div class="section-header">
+      <h2>THE TIMEPIECE COLLECTION</h2>
+      <p>Filter by style or search by reference name.</p>
+    </div>
+
+    <div class="controls">
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Chronographs">Chronographs</button>
+        <button class="filter-btn" data-category="Dress">Dress</button>
+        <button class="filter-btn" data-category="Divers">Divers</button>
+        <button class="filter-btn" data-category="Everyday">Everyday</button>
+      </div>
+      <div class="search-sort">
+        <input type="text" id="searchInput" class="control-input" placeholder="Search watches..." />
+        <select id="sortSelect" class="control-input">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="story" id="story">
+    <div class="story-grid">
+      <div>
+        <h2>DESIGNED TO COMMAND THE ROOM.</h2>
+        <p>Every <strong>TUMZA TIMEPIECES</strong> watch is selected for weight, balance, and quiet durability. From brushed 316L stainless steel cases to scratch-resistant sapphire-coated crystal, these are watches built for men who value sharp detail over loud logos.</p>
+        <p>Order directly via our bag, confirm via WhatsApp or email preview, and receive your timepiece boxed and ready for the wrist anywhere in South Africa.</p>
+      </div>
+      <div style="border: 1px solid var(--border); padding: 28px; background: var(--bg);">
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">Client & Boutique Details</div>
+        <ul class="spec-list" style="margin: 0;">
+          <li><span>Domain</span><strong id="infoDomain">tumza.co.za</strong></li>
+          <li><span>Base</span><strong>Cape Town, South Africa</strong></li>
+          <li><span>WhatsApp Orders</span><strong id="infoWhatsapp">+27 67 012 6869</strong></li>
+          <li><span>Dispatch Time</span><strong>1–3 Business Days</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4 id="footerBrand">TUMZA TIMEPIECES</h4>
+        <p>Luxury men's watches curated for bold, timeless wear. Based in Cape Town, shipping across South Africa.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#collection">All Watches</a>
+        <a href="#collection">Chronographs</a>
+        <a href="#collection">Dress Watches</a>
+        <a href="#collection">Divers & Everyday</a>
+      </div>
+      <div class="footer-col">
+        <h4>Orders & Contact</h4>
+        <p id="footerEmail">orders@tumza.co.za</p>
+        <p id="footerPhone">+27 67 012 6869</p>
+        <p>Mon – Sat · 09:00 – 18:00 SAST</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerCopy">© 2026 TUMZA TIMEPIECES. All rights reserved.</span>
+      <span id="footerDomain">tumza.co.za</span>
+    </div>
+  </footer>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>YOUR BAG</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="form-group" style="margin-bottom: 4px;">
+        <label for="deliverySelect">Delivery Option</label>
+        <select id="deliverySelect">
+          <option value="pudo">PUDO Locker to Locker (R70)</option>
+          <option value="courier">Door-to-Door Courier (R120)</option>
+          <option value="collect">Cape Town Collection (R0)</option>
+        </select>
+      </div>
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">R0</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="cartDelivery">R70</span></div>
+      <div class="summary-row total"><span>Total</span><span id="cartTotal">R0</span></div>
+      <button class="btn btn-gold" id="proceedCheckoutBtn" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal">
+    <div class="modal-header">
+      <h3 id="qvTitle">Watch Details</h3>
+      <button class="close-btn" id="closeQvBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="qvBody"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-header">
+      <h3>COMPLETE ORDER</h3>
+      <button class="close-btn" id="closeCheckoutBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" required placeholder="e.g. Sipho Ndlovu" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="custEmail" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="custPhone" required placeholder="+27 ..." />
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="custPayment">
+              <option value="EFT Bank Transfer">EFT Bank Transfer</option>
+              <option value="WhatsApp Payment Link">WhatsApp Payment Link</option>
+              <option value="Cash on Collection (CPT)">Cash on Collection (CPT)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address or PUDO Locker Location</label>
+          <textarea id="custAddress" rows="2" required placeholder="Street address, suburb, city, postal code or PUDO locker name"></textarea>
+        </div>
+        <div class="summary-row total" style="margin-bottom: 16px;">
+          <span>Order Total</span>
+          <span id="checkoutTotal">R0</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-gold" style="flex: 1;">Generate Order Confirmation</button>
+          <button type="button" class="btn btn-outline" id="whatsappDirectBtn">Order via WhatsApp</button>
+        </div>
+      </form>
+
+      <div id="confirmationArea" style="display: none;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    // =====================================================
+    // CLIENT CONFIGURATION — Edit these values to rebrand
+    // =====================================================
+    const CONFIG = {
+      brandName: "TUMZA TIMEPIECES",
+      shortBrand: "TUMZA",
+      domain: "tumza.co.za",
+      email: "orders@tumza.co.za",
+      whatsappNumber: "27670126869", // Country code, no + or spaces
+      displayPhone: "+27 67 012 6869",
+      orderPrefix: "TMZ",
+      freeDeliveryThreshold: 2500,
+      deliveryRates: {
+        pudo: 70,
+        courier: 120,
+        collect: 0
+      },
+      products: [
+        {
+          id: "tmz-01",
+          name: "Obsidian Chrono 42",
+          category: "Chronographs",
+          price: 1850,
+          badge: "Bestseller",
+          caseSize: "42mm",
+          movement: "Japanese Quartz Chronograph",
+          water: "5 ATM (50m)",
+          strap: "Brushed Matte Steel",
+          img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-02",
+          name: "Sovereign Gold Dress",
+          category: "Dress",
+          price: 1650,
+          badge: "New",
+          caseSize: "40mm",
+          movement: "Slim Quartz",
+          water: "3 ATM (30m)",
+          strap: "Full-Grain Black Leather",
+          img: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-03",
+          name: "Table Bay Diver 200",
+          category: "Divers",
+          price: 2290,
+          badge: "Limited",
+          caseSize: "43mm",
+          movement: "Automatic Mechanical",
+          water: "10 ATM (100m)",
+          strap: "316L Stainless Bracelet",
+          img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-04",
+          name: "Nightfall Minimalist",
+          category: "Everyday",
+          price: 1190,
+          badge: "",
+          caseSize: "40mm",
+          movement: "Japanese Quartz",
+          water: "3 ATM (30m)",
+          strap: "Saddle Brown Leather",
+          img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-05",
+          name: "Champagne Apex Chrono",
+          category: "Chronographs",
+          price: 2150,
+          badge: "Signature",
+          caseSize: "42mm",
+          movement: "Chronograph Quartz",
+          water: "5 ATM (50m)",
+          strap: "Two-Tone Steel & Gold",
+          img: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-06",
+          name: "Noir Executive 39",
+          category: "Dress",
+          price: 1490,
+          badge: "",
+          caseSize: "39mm",
+          movement: "Ultra-Thin Quartz",
+          water: "3 ATM (30m)",
+          strap: "Black Milanese Mesh",
+          img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-07",
+          name: "Atlantic Steel Diver",
+          category: "Divers",
+          price: 1990,
+          badge: "",
+          caseSize: "42mm",
+          movement: "Automatic Mechanical",
+          water: "10 ATM (100m)",
+          strap: "Solid Steel Oyster Link",
+          img: "https://images.unsplash.com/photo-1526045431048-f857369baa09?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "tmz-08",
+          name: "Metro Slate Everyday",
+          category: "Everyday",
+          price: 1290,
+          badge: "Value",
+          caseSize: "41mm",
+          movement: "Japanese Quartz",
+          water: "5 ATM (50m)",
+          strap: "Gunmetal Stainless Steel",
+          img: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    };
+
+    // State
+    let cart = JSON.parse(localStorage.getItem("tumza_cart_v1") || "[]");
+    let activeCategory = "All";
+
+    // Helpers
+    const formatZAR = (num) => "R" + Number(num).toLocaleString("en-ZA");
+    const saveCart = () => localStorage.setItem("tumza_cart_v1", JSON.stringify(cart));
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    };
+
+    // Render Branding from CONFIG
+    document.title = `${CONFIG.brandName} — Luxury Men's Watches`;
+    document.getElementById("navBrand").innerHTML = `${CONFIG.shortBrand}<span>.</span>`;
+    document.getElementById("infoDomain").textContent = CONFIG.domain;
+    document.getElementById("infoWhatsapp").textContent = CONFIG.displayPhone;
+    document.getElementById("footerBrand").textContent = CONFIG.brandName;
+    document.getElementById("footerEmail").textContent = CONFIG.email;
+    document.getElementById("footerPhone").textContent = CONFIG.displayPhone;
+    document.getElementById("footerCopy").textContent = `© 2026 ${CONFIG.brandName}. All rights reserved.`;
+    document.getElementById("footerDomain").textContent = CONFIG.domain;
+
+    // Render Products
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = CONFIG.products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById("productGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align: center; padding: 40px 0;">No watches match your search.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openQuickView('${p.id}')">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${p.category}</span>
+            <h3 class="card-title">${p.name}</h3>
+            <span class="card-spec">${p.caseSize} · ${p.movement}</span>
+            <div class="card-price">${formatZAR(p.price)}</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="addToCart('${p.id}')">Add to Bag</button>
+              <button class="btn btn-outline" onclick="openQuickView('${p.id}')">View</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Cart Logic
+    function getTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const method = document.getElementById("deliverySelect").value;
+      let delivery = CONFIG.deliveryRates[method] || 0;
+      if (subtotal >= CONFIG.freeDeliveryThreshold && method !== "collect") delivery = 0;
+      if (!cart.length) delivery = 0;
+      return { subtotal, delivery, total: subtotal + delivery };
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 40px;">Your bag is currently empty.</p>`;
+      } else {
+        wrap.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" />
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">${formatZAR(item.price)}</div>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                <span style="font-size: 13px;">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const { subtotal, delivery, total } = getTotals();
+      document.getElementById("cartSubtotal").textContent = formatZAR(subtotal);
+      document.getElementById("cartDelivery").textContent = delivery === 0 && subtotal > 0 ? "FREE" : formatZAR(delivery);
+      document.getElementById("cartTotal").textContent = formatZAR(total);
+      document.getElementById("checkoutTotal").textContent = formatZAR(total);
+    }
+
+    function addToCart(id) {
+      const prod = CONFIG.products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.img, qty: 1 });
+      saveCart();
+      updateCartUI();
+      showToast(`${prod.name} added to bag`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    // Drawers & Modals
+    const overlay = document.getElementById("overlay");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const qvModal = document.getElementById("quickViewModal");
+    const checkoutModal = document.getElementById("checkoutModal");
+
+    function closeAll() {
+      overlay.classList.remove("open");
+      cartDrawer.classList.remove("open");
+      qvModal.classList.remove("open");
+      checkoutModal.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").onclick = () => {
+      overlay.classList.add("open");
+      cartDrawer.classList.add("open");
+    };
+    document.getElementById("closeCartBtn").onclick = closeAll;
+    document.getElementById("closeQvBtn").onclick = closeAll;
+    document.getElementById("closeCheckoutBtn").onclick = closeAll;
+    overlay.onclick = closeAll;
+
+    function openQuickView(id) {
+      const p = CONFIG.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvBody").innerHTML = `
+        <div class="quick-grid">
+          <img src="${p.img}" alt="${p.name}" />
+          <div>
+            <span class="card-cat">${p.category}</span>
+            <h2 style="font-family: var(--font-display); font-size: 22px; margin: 6px 0;">${p.name}</h2>
+            <div style="font-size: 20px; color: var(--gold); font-weight: 600; margin-bottom: 12px;">${formatZAR(p.price)}</div>
+            <ul class="spec-list">
+              <li><span>Case Size</span><strong>${p.caseSize}</strong></li>
+              <li><span>Movement</span><strong>${p.movement}</strong></li>
+              <li><span>Water Resistance</span><strong>${p.water}</strong></li>
+              <li><span>Strap</span><strong>${p.strap}</strong></li>
+            </ul>
+            <button class="btn btn-gold" style="width: 100%;" onclick="addToCart('${p.id}'); closeAll();">Add to Bag</button>
+          </div>
+        </div>
+      `;
+      overlay.classList.add("open");
+      qvModal.classList.add("open");
+    }
+
+    document.getElementById("proceedCheckoutBtn").onclick = () => {
+      if (!cart.length) { showToast("Add a watch first"); return; }
+      cartDrawer.classList.remove("open");
+      document.getElementById("confirmationArea").style.display = "none";
+      overlay.classList.add("open");
+      checkoutModal.classList.add("open");
+    };
+
+    // Build Order Text
+    function buildOrderSummary(ref) {
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const email = document.getElementById("custEmail").value.trim() || "N/A";
+      const phone = document.getElementById("custPhone").value.trim() || "N/A";
+      const payment = document.getElementById("custPayment").value;
+      const address = document.getElementById("custAddress").value.trim() || "N/A";
+      const deliveryLabel = document.getElementById("deliverySelect").selectedOptions[0].text;
+      const { subtotal, delivery, total } = getTotals();
+
+      const itemsText = cart.map(i => `• ${i.qty}x ${i.name} — ${formatZAR(i.price * i.qty)}`).join("\n");
+      return {
+        name, email, phone, payment, address, deliveryLabel, subtotal, delivery, total, itemsText,
+        plain: `NEW ORDER — ${CONFIG.brandName}\nRef: ${ref}\n\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\nDelivery: ${deliveryLabel}\nAddress: ${address}\nPayment: ${payment}\n\nItems:\n${itemsText}\n\nSubtotal: ${formatZAR(subtotal)}\nDelivery: ${delivery === 0 ? "FREE" : formatZAR(delivery)}\nTotal: ${formatZAR(total)}`
+      };
+    }
+
+    document.getElementById("whatsappDirectBtn").onclick = () => {
+      const ref = `${CONFIG.orderPrefix}-${Math.floor(10000 + Math.random() * 90000)}`;
+      const summary = buildOrderSummary(ref);
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(summary.plain)}`;
+      window.open(url, "_blank");
+    };
+
+    document.getElementById("checkoutForm").onsubmit = (e) => {
+      e.preventDefault();
+      const ref = `${CONFIG.orderPrefix}-${Math.floor(10000 + Math.random() * 90000)}`;
+      const s = buildOrderSummary(ref);
+      const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Order Confirmation ${ref} — ${CONFIG.brandName}`)}&body=${encodeURIComponent(s.plain)}`;
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(s.plain)}`;
+
+      const area = document.getElementById("confirmationArea");
+      area.style.display = "block";
+      area.innerHTML = `
+        <div class="email-preview">
+          <div class="email-meta">
+            <div><strong>Order Confirmation Email Preview</strong> (Demo Mode)</div>
+            <div>To: ${s.email} · From: ${CONFIG.email} · Ref: <strong>${ref}</strong></div>
+          </div>
+          <p style="margin-bottom: 10px;">Hi ${s.name}, thank you for ordering from <strong>${CONFIG.brandName}</strong>.</p>
+          <pre style="white-space: pre-wrap; font-family: inherit; color: var(--muted); background: #141418; padding: 12px; border: 1px solid var(--border); margin-bottom: 14px;">${s.itemsText}
+
+Subtotal: ${formatZAR(s.subtotal)}
+Delivery (${s.deliveryLabel}): ${s.delivery === 0 ? "FREE" : formatZAR(s.delivery)}
+Total: ${formatZAR(s.total)}
+Payment Method: ${s.payment}</pre>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="${mailto}" class="btn btn-gold" style="flex: 1;">Send via Email App</a>
+            <a href="${waUrl}" target="_blank" class="btn btn-outline" style="flex: 1;">Confirm on WhatsApp</a>
+          </div>
+        </div>
+      `;
+    };
+
+    // Event Listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      };
+    });
+    document.getElementById("searchInput").oninput = renderProducts;
+    document.getElementById("sortSelect").onchange = renderProducts;
+    document.getElementById("deliverySelect").onchange = updateCartUI;
+
+    // Init
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
